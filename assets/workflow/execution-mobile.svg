@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="716" viewBox="0 0 640 716" role="img" aria-labelledby="title desc">
+<title id="title">One task, end to end</title>
+<desc id="desc">Scope, build, verify and deliver. Failed checks go back to build. Release and real-world acceptance are separate checks.</desc>
+<defs>
+  <linearGradient id="case" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#131014"/><stop offset="1" stop-color="#100a0b"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#523933" stroke-opacity=".38"/>
+  </pattern>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <path d="M0 0V7" stroke="#261212" stroke-width="3" opacity=".44"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
+      markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0 0L8 4L0 8Z" fill="#ff6a49"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="640" height="716" fill="url(#case)" stroke="none"/>
+<rect x="12" y="12" width="616" height="692" fill="url(#grid)" stroke="none"/>
+<rect x="12.5" y="12.5" width="615" height="691" fill="none" stroke="#63473f"/>
+<rect x="12" y="12" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="12" y="694" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="618" y="12" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="618" y="694" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="40" y="32" width="13" height="13" fill="#ff6a49" stroke="none"/>
+<text x="65" y="45" fill="#f9edda" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" text-anchor="start">ONE TASK, END TO END</text>
+<text x="600" y="45" fill="#c5b8ac" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="400" text-anchor="end">@kubbot</text>
+<path d="M40 60H600" fill="none" stroke="#63473f" stroke-width="1" opacity="1"/>
+<path d="M82 111V508" fill="none" stroke="#ff6a49" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<circle cx="82" cy="132" r="10" fill="#ff6a49"/>
+<text x="118" y="137" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Scope</text>
+<text x="120" y="179" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="start">Acceptance criteria</text>
+<circle cx="82" cy="251" r="10" fill="#ff6a49"/>
+<text x="118" y="256" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Build</text>
+<text x="120" y="298" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="start">Isolated branch</text>
+<circle cx="82" cy="370" r="10" fill="#e6fb52"/>
+<text x="118" y="375" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Verify</text>
+<text x="120" y="417" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="start">Tests + review</text>
+<circle cx="82" cy="489" r="10" fill="#ff6a49"/>
+<text x="118" y="494" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Deliver</text>
+<text x="120" y="536" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="start">PR + evidence</text>
+<path d="M82 370H51V251H69" fill="none" stroke="#ff6a49" stroke-width="1.5" opacity="1" marker-end="url(#arrow)" stroke-dasharray="4 4"/>
+<text x="40" y="620" fill="#ff6a49" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="400" text-anchor="start">Failed checks → build</text>
+<text x="40" y="663" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="start">Release + real-world acceptance</text>
+</svg>

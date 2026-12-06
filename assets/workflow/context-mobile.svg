@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="750" viewBox="0 0 640 750" role="img" aria-labelledby="title desc">
+<title id="title">Context that compounds</title>
+<desc id="desc">Sources, skills and reviewed memory feed the agent. MCP connects tools. Reviewed outcomes update memory for the next task.</desc>
+<defs>
+  <linearGradient id="case" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#131014"/><stop offset="1" stop-color="#100a0b"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#523933" stroke-opacity=".38"/>
+  </pattern>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <path d="M0 0V7" stroke="#261212" stroke-width="3" opacity=".44"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
+      markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0 0L8 4L0 8Z" fill="#ff6a49"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="640" height="750" fill="url(#case)" stroke="none"/>
+<rect x="12" y="12" width="616" height="726" fill="url(#grid)" stroke="none"/>
+<rect x="12.5" y="12.5" width="615" height="725" fill="none" stroke="#63473f"/>
+<rect x="12" y="12" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="12" y="728" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="618" y="12" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="618" y="728" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="40" y="32" width="13" height="13" fill="#ff6a49" stroke="none"/>
+<text x="65" y="45" fill="#f9edda" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" text-anchor="start">CONTEXT THAT COMPOUNDS</text>
+<text x="600" y="45" fill="#c5b8ac" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="400" text-anchor="end">@kubbot</text>
+<path d="M40 60H600" fill="none" stroke="#63473f" stroke-width="1" opacity="1"/>
+<rect x="41" y="105" width="171" height="56" fill="#191014" stroke="#63473f"/>
+<text x="126.5" y="141" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="middle">Sources</text>
+<circle cx="41" cy="133.0" r="4" fill="#ff6a49"/>
+<circle cx="212" cy="133.0" r="4" fill="#ff6a49"/>
+<path d="M126.5 161V195" fill="none" stroke="#ff6a49" stroke-width="1.5" opacity="1"/>
+<rect x="231" y="105" width="171" height="56" fill="#191014" stroke="#63473f"/>
+<text x="316.5" y="141" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="middle">Skills</text>
+<circle cx="231" cy="133.0" r="4" fill="#ff6a49"/>
+<circle cx="402" cy="133.0" r="4" fill="#ff6a49"/>
+<path d="M316.5 161V195" fill="none" stroke="#ff6a49" stroke-width="1.5" opacity="1"/>
+<rect x="421" y="105" width="171" height="56" fill="#191014" stroke="#63473f"/>
+<text x="506.5" y="141" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="middle">Memory</text>
+<circle cx="421" cy="133.0" r="4" fill="#ff6a49"/>
+<circle cx="592" cy="133.0" r="4" fill="#ff6a49"/>
+<path d="M506.5 161V195" fill="none" stroke="#ff6a49" stroke-width="1.5" opacity="1"/>
+<path d="M126.5 195H506.5" fill="none" stroke="#ff6a49" stroke-width="1.5" opacity="1"/>
+<path d="M230 195V239" fill="none" stroke="#ff6a49" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<path d="M453 267H375" fill="none" stroke="#ff6a49" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<path d="M230 296V385" fill="none" stroke="#ff6a49" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="91" y="240" width="278" height="56" fill="#e6fb52" stroke="#e6fb52"/>
+<text x="230.0" y="276" fill="#140f0d" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">Agent</text>
+<circle cx="91" cy="268.0" r="4" fill="#ff6a49"/>
+<circle cx="369" cy="268.0" r="4" fill="#ff6a49"/>
+<rect x="458" y="240" width="132" height="56" fill="#191014" stroke="#63473f"/>
+<text x="524.0" y="276" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="middle">MCP</text>
+<circle cx="458" cy="268.0" r="4" fill="#ff6a49"/>
+<circle cx="590" cy="268.0" r="4" fill="#ff6a49"/>
+<rect x="91" y="386" width="278" height="56" fill="#191014" stroke="#63473f"/>
+<text x="230.0" y="422" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="middle">Verified work</text>
+<circle cx="91" cy="414.0" r="4" fill="#ff6a49"/>
+<circle cx="369" cy="414.0" r="4" fill="#ff6a49"/>
+<path d="M369 413H430V478H602V134H595" fill="none" stroke="#ff6a49" stroke-width="1.5" opacity="1" marker-end="url(#arrow)" stroke-dasharray="4 5"/>
+<text x="92" y="512" fill="#ff6a49" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="400" text-anchor="start">Reviewed outcomes feed memory</text>
+<path d="M40 572H600" fill="none" stroke="#63473f" stroke-width="1" opacity="1"/>
+<text x="40" y="623" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" text-anchor="start">Sources give facts. Skills give methods.</text>
+<text x="40" y="666" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" text-anchor="start">MCP connects the tools.</text>
+</svg>
