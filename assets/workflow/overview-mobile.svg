@@ -8,9 +8,6 @@
   <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
     <path d="M24 0H0V24" fill="none" stroke="#523933" stroke-opacity=".38"/>
   </pattern>
-  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-    <path d="M0 0V7" stroke="#261212" stroke-width="3" opacity=".44"/>
-  </pattern>
   <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
       markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
     <path d="M0 0L8 4L0 8Z" fill="#ff6a49"/>
