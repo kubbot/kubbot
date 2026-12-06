@@ -1,43 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="716" viewBox="0 0 640 716" role="img" aria-labelledby="title desc">
-<title id="title">One task, end to end</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="770" viewBox="0 0 640 770" role="img" aria-labelledby="title desc">
+<title id="title">Execution trace</title>
 <desc id="desc">Scope, build, verify and deliver. Failed checks go back to build. Release and real-world acceptance are separate checks.</desc>
 <defs>
-  <linearGradient id="case" x2="1" y2="1" gradientUnits="objectBoundingBox">
-    <stop stop-color="#131014"/><stop offset="1" stop-color="#100a0b"/>
-  </linearGradient>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-    <path d="M24 0H0V24" fill="none" stroke="#523933" stroke-opacity=".38"/>
+  <radialGradient id="case" cx=".7" cy=".42" r=".75">
+    <stop stop-color="#241036"/><stop offset=".7" stop-color="#0d0819"/><stop offset="1" stop-color="#05040a"/>
+  </radialGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+    <path d="M28 0H0V28" fill="none" stroke="#9253c6" stroke-opacity=".18"/>
+    <path d="M0 7H28M0 14H28M0 21H28" stroke="#040208" stroke-opacity=".38"/>
+  </pattern>
+  <pattern id="warning" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+    <rect width="26" height="26" fill="#191125"/><path d="M0 0V26" stroke="#eafa55" stroke-width="15"/>
   </pattern>
   <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
       markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-    <path d="M0 0L8 4L0 8Z" fill="#ff6a49"/>
+    <path d="M0 0L8 4L0 8Z" fill="#ff549f"/>
   </marker>
 </defs>
-<rect x="0" y="0" width="640" height="716" fill="url(#case)" stroke="none"/>
-<rect x="12" y="12" width="616" height="692" fill="url(#grid)" stroke="none"/>
-<rect x="12.5" y="12.5" width="615" height="691" fill="none" stroke="#63473f"/>
-<rect x="12" y="12" width="10" height="10" fill="#ff6a49" stroke="none"/>
-<rect x="12" y="694" width="10" height="10" fill="#ff6a49" stroke="none"/>
-<rect x="618" y="12" width="10" height="10" fill="#ff6a49" stroke="none"/>
-<rect x="618" y="694" width="10" height="10" fill="#ff6a49" stroke="none"/>
-<rect x="40" y="32" width="13" height="13" fill="#ff6a49" stroke="none"/>
-<text x="65" y="45" fill="#f9edda" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" text-anchor="start">ONE TASK, END TO END</text>
-<text x="600" y="45" fill="#c5b8ac" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="400" text-anchor="end">@kubbot</text>
-<path d="M40 60H600" fill="none" stroke="#63473f" stroke-width="1" opacity="1"/>
-<path d="M82 111V508" fill="none" stroke="#ff6a49" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
-<circle cx="82" cy="132" r="10" fill="#ff6a49"/>
-<text x="118" y="137" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Scope</text>
-<text x="120" y="179" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="start">Acceptance criteria</text>
-<circle cx="82" cy="251" r="10" fill="#ff6a49"/>
-<text x="118" y="256" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Build</text>
-<text x="120" y="298" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="start">Isolated branch</text>
-<circle cx="82" cy="370" r="10" fill="#e6fb52"/>
-<text x="118" y="375" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Verify</text>
-<text x="120" y="417" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="start">Tests + review</text>
-<circle cx="82" cy="489" r="10" fill="#ff6a49"/>
-<text x="118" y="494" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Deliver</text>
-<text x="120" y="536" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="start">PR + evidence</text>
-<path d="M82 370H51V251H69" fill="none" stroke="#ff6a49" stroke-width="1.5" opacity="1" marker-end="url(#arrow)" stroke-dasharray="4 4"/>
-<text x="40" y="620" fill="#ff6a49" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="400" text-anchor="start">Failed checks → build</text>
-<text x="40" y="663" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="start">Release + real-world acceptance</text>
+<rect x="0" y="0" width="640" height="770" fill="url(#case)" stroke="none"/>
+<rect x="12" y="12" width="616" height="746" fill="url(#grid)" stroke="none"/>
+<rect x="12.5" y="12.5" width="615" height="745" fill="none" stroke="#67428a"/>
+<rect x="12" y="12" width="10" height="10" fill="#ff549f" stroke="none"/>
+<rect x="12" y="748" width="10" height="10" fill="#ff549f" stroke="none"/>
+<rect x="618" y="12" width="10" height="10" fill="#ff549f" stroke="none"/>
+<rect x="618" y="748" width="10" height="10" fill="#ff549f" stroke="none"/>
+<rect x="12" y="12" width="616" height="53" fill="#ff549f" stroke="none"/>
+<rect x="25" y="24" width="28" height="28" fill="#0b0714" stroke="none"/>
+<path d="M31 33l5 5 -5 5 M39 44h8" fill="none" stroke="#ff549f" stroke-width="2" opacity="1"/>
+<text x="67" y="47" fill="#0b0714" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" text-anchor="start">01://EXEC_TRACE</text>
+<path d="M525 37h13 M551 29h16v15h-16Z M583 29l16 16 m0-16-16 16" fill="none" stroke="#0b0714" stroke-width="2" opacity="1"/>
+<path d="M21 69H619" fill="none" stroke="#ff549f" stroke-width="1" opacity="0.42"/>
+<path d="M91 120V568" fill="none" stroke="#ff549f" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<path d="M94 146H140" fill="none" stroke="#ff549f" stroke-width="2" opacity="1"/>
+<circle cx="91" cy="146" r="9" fill="#ff549f"/>
+<rect x="140" y="104" width="430" height="92" fill="#110a20" stroke="#67428a"/>
+<text x="156" y="145" fill="#56ffe0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="37" font-weight="700" text-anchor="start">01&gt; SCOPE</text>
+<text x="156" y="177" fill="#b3a5d0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="400" text-anchor="start">ACCEPTANCE CRITERIA</text>
+<path d="M94 267H140" fill="none" stroke="#ff549f" stroke-width="2" opacity="1"/>
+<circle cx="91" cy="267" r="9" fill="#ff549f"/>
+<rect x="140" y="225" width="430" height="92" fill="#110a20" stroke="#67428a"/>
+<text x="156" y="266" fill="#56ffe0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="37" font-weight="700" text-anchor="start">02&gt; BUILD</text>
+<text x="156" y="298" fill="#b3a5d0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="400" text-anchor="start">ISOLATED BRANCH</text>
+<path d="M94 388H140" fill="none" stroke="#ff549f" stroke-width="2" opacity="1"/>
+<circle cx="91" cy="388" r="9" fill="#eafa55"/>
+<rect x="140" y="346" width="430" height="92" fill="#110a20" stroke="#67428a"/>
+<text x="156" y="387" fill="#eafa55" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="37" font-weight="700" text-anchor="start">03&gt; VERIFY</text>
+<text x="156" y="419" fill="#b3a5d0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="400" text-anchor="start">TESTS + REVIEW</text>
+<path d="M94 509H140" fill="none" stroke="#ff549f" stroke-width="2" opacity="1"/>
+<circle cx="91" cy="509" r="9" fill="#ff549f"/>
+<rect x="140" y="467" width="430" height="92" fill="#110a20" stroke="#67428a"/>
+<text x="156" y="508" fill="#56ffe0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="37" font-weight="700" text-anchor="start">04&gt; DELIVER</text>
+<text x="156" y="540" fill="#b3a5d0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="400" text-anchor="start">PR + EVIDENCE</text>
+<path d="M84 388H51V267H80" fill="none" stroke="#ff549f" stroke-width="2" opacity="1" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="46" y="615" fill="#ff549f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" text-anchor="start">!! CHECK FAILED ↶ REBUILD</text>
+<rect x="31" y="669" width="578" height="63" fill="#10091f" stroke="#67428a"/>
+<rect x="31" y="669" width="13" height="63" fill="url(#warning)" stroke="none"/>
+<text x="61" y="694" fill="#eafa55" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" text-anchor="start">&gt;&gt; RELEASE / LIVE CHECK</text>
+<text x="61" y="718" fill="#b3a5d0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="400" text-anchor="start">TWO SEPARATE GATES</text>
 </svg>

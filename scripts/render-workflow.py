@@ -10,13 +10,13 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "workflow"
-INK = "#f9edda"
-MUTED = "#c5b8ac"
-ACID = "#e6fb52"
-HOT = "#ff6a49"
-WIRE = "#63473f"
+INK = "#eae7fd"
+MUTED = "#b3a5d0"
+ACID = "#eafa55"
+HOT = "#ff549f"
+CYAN = "#56ffe0"
+WIRE = "#67428a"
 MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
-SANS = "Arial, Helvetica, sans-serif"
 TAU = 2 * pi
 
 # Custom angular, fixed-height letterforms keep the wordmark independent of fonts.
@@ -40,15 +40,19 @@ class Figure:
             f"<title id=\"title\">{escape(title)}</title>",
             f"<desc id=\"desc\">{escape(description)}</desc>",
             """<defs>
-  <linearGradient id="case" x2="1" y2="1" gradientUnits="objectBoundingBox">
-    <stop stop-color="#131014"/><stop offset="1" stop-color="#100a0b"/>
-  </linearGradient>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-    <path d="M24 0H0V24" fill="none" stroke="#523933" stroke-opacity=".38"/>
+  <radialGradient id="case" cx=".7" cy=".42" r=".75">
+    <stop stop-color="#241036"/><stop offset=".7" stop-color="#0d0819"/><stop offset="1" stop-color="#05040a"/>
+  </radialGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+    <path d="M28 0H0V28" fill="none" stroke="#9253c6" stroke-opacity=".18"/>
+    <path d="M0 7H28M0 14H28M0 21H28" stroke="#040208" stroke-opacity=".38"/>
+  </pattern>
+  <pattern id="warning" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+    <rect width="26" height="26" fill="#191125"/><path d="M0 0V26" stroke="#eafa55" stroke-width="15"/>
   </pattern>
   <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
       markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-    <path d="M0 0L8 4L0 8Z" fill="#ff6a49"/>
+    <path d="M0 0L8 4L0 8Z" fill="#ff549f"/>
   </marker>
 </defs>""",
         ]
@@ -65,9 +69,8 @@ class Figure:
     def rect(self, x, y, w, h, fill, stroke="none"):
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{stroke}"/>')
 
-    def text(self, x, y, value, size, color=INK, *, bold=False, mono=False, anchor="start"):
-        font = MONO if mono else SANS
-        self.add(f'<text x="{x}" y="{y}" fill="{color}" font-family="{font}" '
+    def text(self, x, y, value, size, color=INK, *, bold=False, anchor="start"):
+        self.add(f'<text x="{x}" y="{y}" fill="{color}" font-family="{MONO}" '
                  f'font-size="{size}" font-weight="{700 if bold else 400}" '
                  f'text-anchor="{anchor}">{escape(value)}</text>')
 
@@ -85,13 +88,19 @@ class Figure:
 
 
 def wordmark(f, word, x, y, scale):
-    f.add(f'<g transform="translate({x} {y}) scale({scale}) skewX(-9)" fill-rule="evenodd">')
+    key = word.lower()
+    f.add(f'<defs><g id="{key}" transform="translate({x} {y}) scale({scale}) skewX(-11)" fill-rule="evenodd">')
     for i, letter in enumerate(word):
-        d = GLYPHS[letter]
-        offset = i * 95
-        f.add(f'<path d="{d}" transform="translate({offset + 7} 6)" fill="#a42d5f"/>')
-        f.add(f'<path d="{d}" transform="translate({offset} 0)" fill="{ACID}"/>')
-    f.add("</g>")
+        f.add(f'<path d="{GLYPHS[letter]}" transform="translate({i * 95} 0)"/>')
+    f.add("</g></defs>")
+    f.add(f'<g class="mark"><use href="#{key}" fill="{HOT}" transform="translate(9 7)"/>'
+          f'<use href="#{key}" fill="{ACID}"/></g>')
+    for i, (offset, height, color) in enumerate(((21, 12, CYAN), (49, 15, HOT), (77, 7, CYAN))):
+        mask = f"{key}-strip-{i}"
+        f.add(f'<defs><clipPath id="{mask}"><rect x="0" y="{y + offset * scale}" '
+              f'width="{f.w}" height="{height * scale}"/></clipPath></defs>')
+        f.add(f'<g clip-path="url(#{mask})"><use class="tear tear-{i}" href="#{key}" '
+              f'fill="{color}" opacity="0"/></g>')
 
 
 def project(u, v):
@@ -108,29 +117,29 @@ def project(u, v):
 
 
 def record(f, cx, cy, scale):
-    f.add(f'<g transform="translate({cx} {cy}) scale({scale})">')
+    f.add(f'<g transform="translate({cx} {cy}) scale({scale})"><g class="mesh">')
     f.add("""<defs>
   <radialGradient id="halo">
-    <stop stop-color="#8b2438" stop-opacity=".62"/>
-    <stop offset=".58" stop-color="#4d1242" stop-opacity=".44"/>
+    <stop stop-color="#752eaf" stop-opacity=".62"/>
+    <stop offset=".58" stop-color="#2a2174" stop-opacity=".44"/>
     <stop offset="1" stop-color="#2b103b" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#ffab82"/><stop offset=".33" stop-color="#ff634c"/>
-    <stop offset=".65" stop-color="#a4459f"/><stop offset="1" stop-color="#ff7e4b"/>
+    <stop stop-color="#74ffed"/><stop offset=".33" stop-color="#50b3fc"/>
+    <stop offset=".65" stop-color="#dc3de2"/><stop offset="1" stop-color="#ff74ae"/>
   </linearGradient>
 </defs>
 <ellipse rx="288" ry="215" fill="url(#halo)"/>
 <ellipse rx="239" ry="149" transform="rotate(-21)" fill="none"
-    stroke="#f97455" stroke-opacity=".6" stroke-dasharray="2 6"/>
-<ellipse rx="264" ry="174" transform="rotate(-21)" fill="none" stroke="#624156"/>
-<ellipse rx="238" ry="154" transform="rotate(25)" fill="none" stroke="#51374d" stroke-dasharray="9 6"/>""")
-    f.path("M-282 0H282 M0-173V173", "#885755", dash="2 8", opacity=.65)
+    stroke="#a25cff" stroke-opacity=".6" stroke-dasharray="2 6"/>
+<ellipse rx="264" ry="174" transform="rotate(-21)" fill="none" stroke="#53358a"/>
+<ellipse rx="238" ry="154" transform="rotate(25)" fill="none" stroke="#715fb2" stroke-dasharray="9 6"/>""")
+    f.path("M-282 0H282 M0-173V173", "#9c79b1", dash="2 8", opacity=.65)
 
     # Gather each groove's front and back segments into separate paths.
     back, front = [], []
-    grooves = [(360, lambda t, v=TAU * i / 20: (t, v)) for i in range(20)]
-    grooves += [(64, lambda t, u=TAU * i / 61: (u, t)) for i in range(61)]
+    grooves = [(208, lambda t, v=TAU * i / 20: (t, v)) for i in range(20)]
+    grooves += [(48, lambda t, u=TAU * i / 61: (u, t)) for i in range(61)]
     for count, sample in grooves:
         previous = None
         last_bucket = None
@@ -146,164 +155,257 @@ def record(f, cx, cy, scale):
                     bucket.append(" " + point)
             previous, last_bucket = point, bucket
 
-    f.path("".join(back), "#b95372", .68, opacity=.37)
+    f.path("".join(back), "#a85bf2", .68, opacity=.37)
     front_path = "".join(front)
     f.add(f'<defs><path id="front-grooves" d="{front_path}"/></defs>')
-    f.add('<use href="#front-grooves" fill="none" stroke="#ff5b59" stroke-width="3" opacity=".18"/>')
-    f.add('<use href="#front-grooves" fill="none" stroke="url(#metal)" stroke-width=".94" opacity=".88"/>')
+    f.add('<use href="#front-grooves" fill="none" stroke="#e539d9" stroke-width="3" opacity=".18"/>')
+    f.add('<use href="#front-grooves" fill="none" stroke="url(#metal)" stroke-width=".94" opacity=".98"/>')
+    f.add(f'<use class="mesh-ghost" href="#front-grooves" fill="none" stroke="{CYAN}" '
+          'stroke-width="1.3" opacity="0"/>')
     f.path("M-24 0H24 M0-24V24", ACID, opacity=.62)
-    f.add('<circle r="12" stroke="#e6fb52" stroke-dasharray="3 4" fill="none"/>')
+    f.add('<circle r="12" stroke="#eafa55" stroke-dasharray="3 4" fill="none"/>')
     f.dot(0, 0, 2.8, ACID)
 
     random = Random(61)
     for _ in range(135):
         x, y = random.randrange(-272, 273), random.randrange(-174, 175)
         if (x / 272) ** 2 + (y / 174) ** 2 < 1:
-            f.dot(x, y, random.choice((.5, .7, 1.05)), random.choice(("#945d58", "#512635", "#cd7657")))
+            f.dot(x, y, random.choice((.5, .7, 1.05)), random.choice(("#9767b2", "#452669", "#d283c7")))
     for x, y in ((-194, -92), (210, 81), (159, -109), (-214, 96)):
         f.path(f"M{x-6} {y}h12 M{x} {y-6}v12", ACID, opacity=.76)
+    f.add("</g></g>")
+
+
+BOOT_STYLE = """<style>
+  @keyframes lock-mark {
+    0% { transform:translate(-18px,10px) skewX(-31deg) scale(.87,1.12); opacity:.68 }
+    18% { transform:translate(22px,-4px) skewX(17deg) scale(1.04,.92); opacity:.82 }
+    39% { transform:translate(-9px,5px) skewX(-9deg) scale(.98,1.03) }
+    57% { transform:translate(13px,0) skewX(7deg) scale(1.02,.97) }
+    78%, 100% { transform:none; opacity:1 }
+  }
+  @keyframes lock-mesh {
+    0% { transform:perspective(540px) rotateY(68deg) rotate(-23deg) scale(1.13,.72) }
+    18% { transform:perspective(540px) rotateY(-34deg) rotate(12deg) scale(.94,1.18) }
+    39% { transform:perspective(540px) rotateY(22deg) rotate(-9deg) scale(1,.9) }
+    57% { transform:perspective(540px) rotateY(-12deg) rotate(4deg) scale(1.02,1.05) }
+    78%, 100% { transform:none }
+  }
+  @keyframes tear {
+    0% { transform:translateX(var(--split)); opacity:.87 }
+    18% { transform:translateX(calc(var(--split) * -.8)); opacity:.64 }
+    39% { transform:translateX(calc(var(--split) * .38)); opacity:.62 }
+    57% { transform:translateX(calc(var(--split) * -.24)); opacity:.50 }
+    78%, 100% { transform:none; opacity:0 }
+  }
+  @keyframes drop-panel {
+    0% { transform:translate(-36px,-32px) scale(.8); opacity:.9 }
+    30% { transform:translate(18px,6px) scale(1.04); opacity:.94 }
+    48% { transform:none; opacity:.96 }
+    80%, 100% { transform:translate(12px,18px) scale(.95); opacity:0 }
+  }
+  @keyframes beam {
+    0% { transform:translateY(0); opacity:0 }
+    12%, 55% { opacity:.72 }
+    76%, 100% { transform:translateY(var(--travel)); opacity:0 }
+  }
+  @keyframes searching {
+    0%, 57% { opacity:1 }
+    72%, 100% { opacity:0 }
+  }
+  @keyframes locked {
+    0%, 72% { opacity:0 }
+    83%, 100% { opacity:1 }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .searching { animation:searching 3.2s linear both }
+    .locked { animation:locked 3.2s linear both }
+    .mark, .mesh, .boot-popup { transform-box:fill-box; transform-origin:center }
+    .mark { animation:lock-mark 3.2s ease-out both }
+    .mesh { animation:lock-mesh 3.2s ease-out both }
+    .tear, .mesh-ghost { animation:tear 3.2s ease-out both }
+    .tear-0 { --split:48px }
+    .tear-1 { --split:-42px }
+    .tear-2 { --split:28px }
+    .mesh-ghost { --split:-23px }
+    .boot-popup { animation:drop-panel 3.2s ease-out both }
+    .beam { animation:beam 3.2s linear both }
+  }
+</style>"""
+
+
+def masthead(f, label, mobile, accent):
+    f.rect(12, 12, f.w - 24, 53, accent)
+    f.rect(25, 24, 28, 28, "#0b0714")
+    f.path("M31 33l5 5 -5 5 M39 44h8", accent, 2)
+    f.text(67, 47, label, 24 if mobile else 23, "#0b0714", bold=True)
+    f.path(f"M{f.w-115} 37h13 M{f.w-89} 29h16v15h-16Z M{f.w-57} 29l16 16 m0-16-16 16",
+           "#0b0714", 2)
+    f.path(f"M21 69H{f.w-21}", accent, opacity=.42)
+
+
+def system_window(f, x, y, width, title, detail, *, transient=False):
+    f.add(f'<g transform="translate({x} {y})">')
+    if transient:
+        f.add('<g class="boot-popup" opacity="0">')
+    f.rect(7, 7, width, 72, "#161128", stroke=CYAN)
+    f.rect(0, 0, width, 72, "#100819", stroke=HOT)
+    f.rect(0, 0, width, 28, HOT)
+    f.text(12, 20, title, 17, "#140818", bold=True)
+    f.path(f"M{width-24} 9l11 11m0-11-11 11", "#140818", 2)
+    f.text(12, 55, detail, 17, CYAN)
+    if transient:
+        f.add("</g>")
     f.add("</g>")
 
 
-def masthead(f, label, mobile):
-    left = 40
-    f.rect(left, 32, 13, 13, HOT)
-    f.text(left + 25, 45, label, 21 if mobile else 19, color=INK, mono=True, bold=True)
-    f.text(f.w - left, 45, "@kubbot", 21 if mobile else 19, color=MUTED, mono=True, anchor="end")
-    f.path(f"M{left} 60H{f.w-left}", WIRE)
-
-
 def signal_strip(f, mobile):
-    """Draw a stage strip whose labels follow the signal through the workflow."""
-    x, y, width = 39, f.h - 120, f.w - 78
-    f.rect(x, y, width, 82, HOT)
+    x, y, width = 30, f.h - 110, f.w - 60
+    f.rect(x, y, width, 75, "#080513", stroke=HOT)
+    f.rect(x, y + 75, width, 13, "url(#warning)")
     stages = ("INTENT", "CONTEXT", "AGENT", "EVIDENCE")
     column = width / len(stages)
     for i, label in enumerate(stages):
         start = x + i * column
-        f.text(start + column / 2, y + 65, label, 20 if mobile else 23, "#180b0b",
-               mono=True, bold=True, anchor="middle")
-        mid = start + column / 2
-        f.path(f"M{start+9:.1f} {y+23}H{mid-17:.1f}l7 -8 6 16 8 -21 7 13H{start+column-9:.1f}",
-               "#241012", 1.5)
+        f.text(start + 12, y + 24, f"/0{i+1}", 16 if mobile else 18, HOT)
+        f.text(start + 12, y + 55, label, 20 if mobile else 25, ACID if i == 3 else CYAN, bold=True)
         if i:
-            f.path(f"M{start:.1f} {y+12}v58", "#782818")
+            f.path(f"M{start:.1f} {y}v75", WIRE)
+        if not mobile:
+            f.path(f"M{start+163:.1f} {y+25}h24l8 -11 8 21 10 -15 10 5h34",
+                   CYAN, 1.5, opacity=.67)
 
 
 def overview(mobile):
-    f = Figure(mobile, 848 if mobile else 612, "Funk You · Kubbot",
-               "An agent workflow takes intent and context, runs a task with connected tools, "
-               "and delivers a concrete change with evidence.")
-    f.add("""<style>
-      @keyframes scan { from {transform:translateY(0)} to {transform:translateY(290px)} }
-      @keyframes reveal { 0%,100% {opacity:0} 20%,72% {opacity:.6} }
-      @media (prefers-reduced-motion:no-preference) {
-        .scan { animation:scan 2.6s ease-out both, reveal 2.6s ease-out both }
-      }
-    </style>""")
-    masthead(f, "AI WORKFLOW", mobile)
+    f = Figure(mobile, 900 if mobile else 670, "Funk You · Boot sequence",
+               "A warped 3D record and a split wordmark stabilize as an agent takes an intent, "
+               "loads context, runs connected tools and returns a change with evidence.")
+    f.add(BOOT_STYLE)
+    masthead(f, "KUBBOT://BOOT", mobile, ACID)
+    f.rect(30, 90, 12, f.h - 239, "url(#warning)")
+    f.text(56, 112, ">> SIGNAL ACQUIRED", 20 if mobile else 21, CYAN, bold=True)
+
     if mobile:
-        record(f, 344, 470, .94)
-        wordmark(f, "FUNK", 64, 91, 1.42)
-        wordmark(f, "YOU", 85, 247, 1.22)
-        f.text(40, 690, "FROM INTENT TO EVIDENCE", 26, ACID, mono=True, bold=True)
-        scan_start = 328
+        record(f, 342, 505, 1.03)
+        wordmark(f, "FUNK", 86, 149, 1.35)
+        wordmark(f, "YOU", 101, 289, 1.29)
+        system_window(f, 335, 645, 258, "! TRACE / RECOVERED", "CHANNEL://EVIDENCE")
+        system_window(f, 300, 419, 272, "!! SIGNAL COLLISION", "REBUILDING FRAME...", transient=True)
+        status_x, status_y = 54, 750
     else:
-        record(f, 833, 270, 1.16)
-        wordmark(f, "FUNK", 71, 96, 1.38)
-        wordmark(f, "YOU", 92, 248, 1.43)
-        f.text(47, 452, "FROM INTENT TO EVIDENCE", 25, ACID, mono=True, bold=True)
-        scan_start = 94
-    scan_left = 114 if mobile else 551
-    f.add(f'<path class="scan" d="M{scan_left} {scan_start}H{f.w-40}" '
-          'stroke="#ffcbb0" stroke-width="2" stroke-dasharray="1 4" opacity="0"/>')
+        record(f, 842, 308, 1.24)
+        wordmark(f, "FUNK", 109, 154, 1.55)
+        wordmark(f, "YOU", 132, 316, 1.52)
+        system_window(f, 878, 427, 269, "! TRACE / RECOVERED", "CHANNEL://EVIDENCE")
+        system_window(f, 478, 260, 285, "!! SIGNAL COLLISION", "REBUILDING FRAME...", transient=True)
+        status_x, status_y = 60, 515
+
+    f.add('<g class="searching" opacity="0">')
+    f.text(status_x, status_y, "BOOT SEQUENCE / SYNCING", 24, HOT, bold=True)
+    f.add('</g><g class="locked">')
+    f.text(status_x, status_y, "BOOT SEQUENCE / LOCKED", 24, ACID, bold=True)
+    f.add("</g>")
+
+    f.add(f'<g class="beam" style="--travel:{f.h-239}px" opacity="0">')
+    f.rect(31, 104, f.w - 62, 3, CYAN)
+    f.path(f"M32 111H{f.w-32}", HOT, 3, dash="11 7 4 8")
+    f.add("</g>")
     signal_strip(f, mobile)
     return f.finish()
 
 
 STAGES = (
-    ("Scope", "Acceptance criteria"),
-    ("Build", "Isolated branch"),
-    ("Verify", "Tests + review"),
-    ("Deliver", "PR + evidence"),
+    ("SCOPE", "ACCEPTANCE CRITERIA"),
+    ("BUILD", "ISOLATED BRANCH"),
+    ("VERIFY", "TESTS + REVIEW"),
+    ("DELIVER", "PR + EVIDENCE"),
 )
 
 
+def terminal_footer(f, label, detail, y, mobile):
+    f.rect(31, y, f.w - 62, 63, "#10091f", stroke=WIRE)
+    f.rect(31, y, 13, 63, "url(#warning)")
+    f.text(61, y + 25, label, 20 if mobile else 19, ACID, bold=True)
+    f.text(61, y + 49, detail, 18 if mobile else 19, MUTED)
+
+
 def execution(mobile):
-    f = Figure(mobile, 716 if mobile else 400, "One task, end to end",
+    f = Figure(mobile, 770 if mobile else 423, "Execution trace",
                "Scope, build, verify and deliver. Failed checks go back to build. "
                "Release and real-world acceptance are separate checks.")
-    masthead(f, "ONE TASK, END TO END", mobile)
+    masthead(f, "01://EXEC_TRACE", mobile, HOT)
     if mobile:
-        f.path("M82 111V508", HOT, 2, arrow=True)
+        f.path("M91 120V568", HOT, 2, arrow=True)
         for i, (title, subtitle) in enumerate(STAGES):
-            y = 132 + i * 119
-            f.dot(82, y, 10, ACID if i == 2 else HOT)
-            f.text(118, y + 5, title, 43, bold=True)
-            f.text(120, y + 47, subtitle, 29, MUTED)
-        f.path("M82 370H51V251H69", HOT, 1.5, arrow=True, dash="4 4")
-        f.text(40, 620, "Failed checks → build", 26, HOT, mono=True)
-        f.text(40, 663, "Release + real-world acceptance", 27, INK)
+            y = 104 + i * 121
+            f.path(f"M94 {y+42}H140", HOT, 2)
+            f.dot(91, y + 42, 9, ACID if i == 2 else HOT)
+            f.rect(140, y, 430, 92, "#110a20", stroke=WIRE)
+            f.text(156, y + 41, f"0{i+1}> {title}", 37, ACID if i == 2 else CYAN, bold=True)
+            f.text(156, y + 73, subtitle, 23, MUTED)
+        f.path("M84 388H51V267H80", HOT, 2, arrow=True, dash="6 5")
+        f.text(46, 615, "!! CHECK FAILED ↶ REBUILD", 24, HOT, bold=True)
+        terminal_footer(f, ">> RELEASE / LIVE CHECK", "TWO SEPARATE GATES", 669, mobile)
     else:
-        f.path("M76 184H1128", HOT, 2, arrow=True)
+        f.path("M60 244H1141", HOT, 2, arrow=True)
         for i, (title, subtitle) in enumerate(STAGES):
-            x = 95 + i * 270
-            f.dot(x, 184, 8, ACID if i == 2 else HOT)
-            f.text(x, 150, title, 42, bold=True)
-            f.text(x, 231, subtitle, 24, MUTED)
-        f.path("M625 184V275H349V184", HOT, 1.5, arrow=True, dash="4 5")
-        f.text(487, 300, "FAILED CHECKS", 17, HOT, mono=True, anchor="middle")
-        f.path("M40 319H1160", WIRE)
-        f.text(40, 362, "Release and real-world acceptance are separate checks.", 27)
+            x = 47 + i * 278
+            f.rect(x, 110, 250, 103, "#110a20", stroke=WIRE)
+            f.rect(x, 110, 250, 6, CYAN if i != 2 else ACID)
+            f.text(x + 12, 160, f"0{i+1}> {title}", 31, ACID if i == 2 else CYAN, bold=True)
+            f.text(x + 13, 191, subtitle, 18, MUTED)
+            f.path(f"M{x+125} 214V244", HOT, 2)
+            f.dot(x + 125, 244, 7, ACID if i == 2 else HOT)
+        f.path("M728 247V281H450V247", HOT, 2, arrow=True, dash="6 5")
+        f.text(589, 310, "!! CHECK FAILED ↶ REBUILD", 21, HOT, bold=True, anchor="middle")
+        terminal_footer(f, ">> RELEASE / LIVE CHECK", "TWO SEPARATE GATES", 337, mobile)
     return f.finish()
 
 
 def port(f, label, x, y, width, *, active=False, mobile=False):
     height = 56 if mobile else 53
-    f.rect(x, y, width, height, ACID if active else "#191014", stroke=ACID if active else WIRE)
-    f.text(x + width / 2, y + 36, label, 25 if mobile else 24,
-           "#140f0d" if active else INK, bold=active, anchor="middle")
+    f.rect(x, y, width, height, ACID if active else "#150b23", stroke=ACID if active else WIRE)
+    f.rect(x + 7, y + 9, 4, height - 18, "#37254f" if active else CYAN)
+    f.text(x + width / 2, y + 35, label, 23 if mobile else 24,
+           "#150b23" if active else CYAN, bold=True, anchor="middle")
     f.dot(x, y + height / 2, 4)
     f.dot(x + width, y + height / 2, 4)
 
 
 def context(mobile):
-    f = Figure(mobile, 750 if mobile else 450, "Context that compounds",
+    f = Figure(mobile, 680 if mobile else 470, "Context bus",
                "Sources, skills and reviewed memory feed the agent. MCP connects tools. "
                "Reviewed outcomes update memory for the next task.")
-    masthead(f, "CONTEXT THAT COMPOUNDS", mobile)
+    masthead(f, "02://CONTEXT_BUS", mobile, CYAN)
     if mobile:
-        for i, label in enumerate(("Sources", "Skills", "Memory")):
+        for i, label in enumerate(("SOURCES", "SKILLS", "MEMORY")):
             x = 41 + i * 190
-            port(f, label, x, 105, 171, mobile=True)
-            f.path(f"M{x+85.5} 161V195", HOT, 1.5)
-        f.path("M126.5 195H506.5", HOT, 1.5)
-        for d in ("M230 195V239", "M453 267H375", "M230 296V385"):
+            port(f, label, x, 116, 171, mobile=True)
+            f.path(f"M{x+85.5} 172V206", HOT, 1.5)
+        f.path("M126.5 206H506.5", HOT, 1.5)
+        for d in ("M230 206V250", "M453 278H375", "M230 307V396"):
             f.path(d, HOT, 2, arrow=True)
-        port(f, "Agent", 91, 240, 278, active=True, mobile=True)
-        port(f, "MCP", 458, 240, 132, mobile=True)
-        port(f, "Verified work", 91, 386, 278, mobile=True)
-        f.path("M369 413H430V478H602V134H595", HOT, 1.5, arrow=True, dash="4 5")
-        f.text(92, 512, "Reviewed outcomes feed memory", 26, HOT, mono=True)
-        f.path("M40 572H600", WIRE)
-        f.text(40, 623, "Sources give facts. Skills give methods.", 28)
-        f.text(40, 666, "MCP connects the tools.", 28, MUTED)
+        port(f, "> AGENT", 91, 251, 278, active=True, mobile=True)
+        port(f, "MCP", 458, 251, 132, mobile=True)
+        port(f, "VERIFIED WORK", 91, 397, 278, mobile=True)
+        f.path("M369 424H430V489H602V145H595", HOT, 2, arrow=True, dash="6 5")
+        f.text(61, 551, "↶ REVIEWED OUTCOMES → MEMORY", 25, HOT, bold=True)
+        terminal_footer(f, ">> CONTEXT BUS", "FACTS / METHODS / CONNECTED TOOLS", 593, mobile)
     else:
-        for i, label in enumerate(("Sources", "Skills", "Memory")):
-            y = 93 + i * 77
+        for i, label in enumerate(("SOURCES", "SKILLS", "MEMORY")):
+            y = 106 + i * 77
             port(f, label, 53, y, 232)
             f.path(f"M285 {y+26.5}H339", HOT, 1.5)
-        f.path("M339 119.5V273.5", HOT, 1.5)
-        for d in ("M339 196H441", "M656 196H825", "M553 119V168"):
+        f.path("M339 132.5V286.5", HOT, 1.5)
+        for d in ("M339 209H441", "M656 209H825", "M553 132V181"):
             f.path(d, HOT, 2, arrow=True)
-        port(f, "MCP tools", 459, 66, 188)
-        port(f, "Agent", 447, 170, 209, active=True)
-        port(f, "Verified work", 830, 170, 280)
-        f.path("M970 223V320H166V304", HOT, 1.7, arrow=True, dash="5 5")
-        f.rect(385, 304, 434, 30, "#130e10")
-        f.text(602, 326, "REVIEWED OUTCOMES FEED MEMORY", 19, HOT, mono=True, anchor="middle")
-        f.path("M40 362H1160", WIRE)
-        f.text(40, 408, "Sources give facts. Skills give methods. MCP connects the tools.", 25)
+        port(f, "MCP TOOLS", 459, 79, 188)
+        port(f, "> AGENT", 447, 183, 209, active=True)
+        port(f, "VERIFIED WORK", 830, 183, 280)
+        f.path("M970 236V333H166V317", HOT, 2, arrow=True, dash="6 5")
+        f.rect(388, 318, 424, 30, "#10091f")
+        f.text(600, 340, "↶ REVIEWED OUTCOMES → MEMORY", 21, HOT, bold=True, anchor="middle")
+        terminal_footer(f, ">> CONTEXT BUS", "FACTS / METHODS / CONNECTED TOOLS", 383, mobile)
     return f.finish()
 
 
