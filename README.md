@@ -1,23 +1,19 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/workflow/overview-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/workflow/overview-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow/overview-dark.svg">
-  <img src="assets/workflow/overview-light.svg" alt="kubbot AI workflow: a clear intent and relevant context feed agent execution; connected tools support the work; delivery includes a change and its evidence." width="100%">
+  <source media="(max-width: 600px)" srcset="assets/workflow/overview-mobile.svg">
+  <img src="assets/workflow/overview.svg" alt="Funk You · Kubbot AI workflow: a clear intent and relevant context feed agent execution; connected tools support the work; delivery includes a change and its evidence." width="100%">
 </picture>
 
-把想法变成可以检查的成果。这里展示我组织 AI 开发的方式：用上下文约束任务，让 Agent 调用工具推进工作，再用测试、审查和实际验收判断结果。
+把想法变成可以检查的成果。先给 Agent 目标、上下文和验收条件，再让它调用工具完成任务。交付时一起看改动、测试和实际验收。
 
 [执行流程](#one-task-end-to-end) · [上下文架构](#context-that-compounds) · [搭建入口](#build-your-own)
 
 ## One task, end to end
 
-每一步交出具体产物：验收标准、隔离分支、验证证据，最后是可审查的 PR。检查失败就回到构建；发布和真实使用验收各自保留状态。
+任务从验收标准开始，在隔离分支上实施，最后把改动与证据一起交到 PR。检查失败就回到构建；发布和真实使用验收各自保留状态。
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/workflow/execution-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/workflow/execution-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow/execution-dark.svg">
-  <img src="assets/workflow/execution-light.svg" alt="Task lifecycle: scope the goal and acceptance criteria, build in an isolated branch, verify with tests and review, then deliver a PR with evidence. Failed checks return to build. Release and real-world acceptance are separate checks." width="100%" loading="lazy">
+  <source media="(max-width: 600px)" srcset="assets/workflow/execution-mobile.svg">
+  <img src="assets/workflow/execution.svg" alt="Task lifecycle: scope the goal and acceptance criteria, build in an isolated branch, verify with tests and review, then deliver a PR with evidence. Failed checks return to build. Release and real-world acceptance are separate checks." width="100%" loading="lazy">
 </picture>
 
 ## Context that compounds
@@ -25,10 +21,8 @@
 文档和仓库提供事实，Skills 说明方法，MCP 连接工具。记忆只保留经过核对的经验，下一次任务按需取用；重要取舍和高影响操作由人裁决。
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/workflow/context-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/workflow/context-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow/context-dark.svg">
-  <img src="assets/workflow/context-light.svg" alt="Context architecture: sources, reusable skills, and reviewed memory supply relevant context to an agent. MCP connects tools. Verified work produces evidence, and reviewed outcomes feed lessons back into memory." width="100%" loading="lazy">
+  <source media="(max-width: 600px)" srcset="assets/workflow/context-mobile.svg">
+  <img src="assets/workflow/context.svg" alt="Context architecture: sources, reusable skills, and reviewed memory supply relevant context to an agent. MCP connects tools. Verified work produces evidence, and reviewed outcomes feed lessons back into memory." width="100%" loading="lazy">
 </picture>
 
 ## Build your own
@@ -41,4 +35,4 @@
 | **验证与交付** | 用 [GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions) 跑适用检查，把改动、证据和未验证项一起放进 PR。 |
 | **经验回流** | 核对实际结果后记录教训，让后续任务少走一次弯路。 |
 
-<sub>架构图为本仓库维护的 SVG，支持明暗主题和窄屏布局。[查看图源与生成方式](assets/ASSETS.md)。</sub>
+<sub>封面和架构图由本仓库生成，含桌面和窄屏版本。[查看图源与生成方式](assets/ASSETS.md)。</sub>

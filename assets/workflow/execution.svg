@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+<title id="title">One task, end to end</title>
+<desc id="desc">Scope, build, verify and deliver. Failed checks go back to build. Release and real-world acceptance are separate checks.</desc>
+<defs>
+  <linearGradient id="case" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#131014"/><stop offset="1" stop-color="#100a0b"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#523933" stroke-opacity=".38"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
+      markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0 0L8 4L0 8Z" fill="#ff6a49"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1200" height="400" fill="url(#case)" stroke="none"/>
+<rect x="12" y="12" width="1176" height="376" fill="url(#grid)" stroke="none"/>
+<rect x="12.5" y="12.5" width="1175" height="375" fill="none" stroke="#63473f"/>
+<rect x="12" y="12" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="12" y="378" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="1178" y="12" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="1178" y="378" width="10" height="10" fill="#ff6a49" stroke="none"/>
+<rect x="40" y="32" width="13" height="13" fill="#ff6a49" stroke="none"/>
+<text x="65" y="45" fill="#f9edda" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" text-anchor="start">ONE TASK, END TO END</text>
+<text x="1160" y="45" fill="#c5b8ac" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="400" text-anchor="end">@kubbot</text>
+<path d="M40 60H1160" fill="none" stroke="#63473f" stroke-width="1" opacity="1"/>
+<path d="M76 184H1128" fill="none" stroke="#ff6a49" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<circle cx="95" cy="184" r="8" fill="#ff6a49"/>
+<text x="95" y="150" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="start">Scope</text>
+<text x="95" y="231" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">Acceptance criteria</text>
+<circle cx="365" cy="184" r="8" fill="#ff6a49"/>
+<text x="365" y="150" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="start">Build</text>
+<text x="365" y="231" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">Isolated branch</text>
+<circle cx="635" cy="184" r="8" fill="#e6fb52"/>
+<text x="635" y="150" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="start">Verify</text>
+<text x="635" y="231" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">Tests + review</text>
+<circle cx="905" cy="184" r="8" fill="#ff6a49"/>
+<text x="905" y="150" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="start">Deliver</text>
+<text x="905" y="231" fill="#c5b8ac" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">PR + evidence</text>
+<path d="M625 184V275H349V184" fill="none" stroke="#ff6a49" stroke-width="1.5" opacity="1" marker-end="url(#arrow)" stroke-dasharray="4 5"/>
+<text x="487" y="300" fill="#ff6a49" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="400" text-anchor="middle">FAILED CHECKS</text>
+<path d="M40 319H1160" fill="none" stroke="#63473f" stroke-width="1" opacity="1"/>
+<text x="40" y="362" fill="#f9edda" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="start">Release and real-world acceptance are separate checks.</text>
+</svg>
